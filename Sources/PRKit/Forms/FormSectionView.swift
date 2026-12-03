@@ -57,7 +57,7 @@ open class FormSectionView: UIStackView {
                 secondaryHeader.rightAnchor.constraint(lessThanOrEqualTo: view.rightAnchor)
             ])
         } else {
-            header.rightAnchor.constraint(lessThanOrEqualTo: view.rightAnchor).isActive = true
+            header.rightAnchor.constraint(equalTo: view.rightAnchor).isActive = true
         }
 
         let rule = UIView()
