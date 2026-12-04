@@ -10,7 +10,7 @@ import UIKit
 
 @IBDesignable
 open class RoundButton: UIButton {
-    var titleOffset: CGPoint?
+    open var titleOffset: CGPoint?
 
     override public init(frame: CGRect) {
         super.init(frame: frame)
