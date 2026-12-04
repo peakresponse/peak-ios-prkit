@@ -10,6 +10,8 @@ import UIKit
 
 @IBDesignable
 open class RoundButton: UIButton {
+    open var titleOffset: CGPoint?
+
     override public init(frame: CGRect) {
         super.init(frame: frame)
         commonInit()
@@ -34,6 +36,11 @@ open class RoundButton: UIButton {
 
     open override func layoutSubviews() {
         super.layoutSubviews()
-        titleLabel?.frame = bounds.insetBy(dx: 5, dy: 5)
+        var frame = bounds.insetBy(dx: 5, dy: 5)
+        if let titleOffset {
+            frame.origin.x += titleOffset.x
+            frame.origin.y += titleOffset.y
+        }
+        titleLabel?.frame = frame
     }
 }

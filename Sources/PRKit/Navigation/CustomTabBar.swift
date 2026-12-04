@@ -62,7 +62,6 @@ open class CustomTabBarButton: UIButton {
     }
 }
 
-@IBDesignable
 open class CustomTabBar: UIView {
     open weak var bottomImageView: UIImageView!
     open weak var bottomView: UIView!
@@ -88,7 +87,7 @@ open class CustomTabBar: UIView {
 
     open weak var delegate: CustomTabBarDelegate?
 
-    @IBInspectable open var buttonTitle: String? {
+    open var buttonTitle: String? {
         get { return buttonLabel.text }
         set { buttonLabel.text = newValue }
     }
@@ -111,10 +110,14 @@ open class CustomTabBar: UIView {
         contentView.backgroundColor = .textBackground
         contentView.translatesAutoresizingMaskIntoConstraints = false
         addSubview(contentView)
+        let contentViewLeftConstraint = contentView.leftAnchor.constraint(equalTo: safeAreaLayoutGuide.leftAnchor)
+        contentViewLeftConstraint.priority = .defaultHigh
+        let contentViewRightConstraint = contentView.rightAnchor.constraint(equalTo: safeAreaLayoutGuide.rightAnchor)
+        contentViewRightConstraint.priority = .defaultHigh
         NSLayoutConstraint.activate([
-            contentView.leftAnchor.constraint(equalTo: leftAnchor),
-            contentView.rightAnchor.constraint(equalTo: rightAnchor),
-            contentView.heightAnchor.constraint(equalToConstant: 105),
+            contentViewLeftConstraint,
+            contentViewRightConstraint,
+            contentView.heightAnchor.constraint(equalToConstant: 93),
             contentView.bottomAnchor.constraint(equalTo: safeAreaLayoutGuide.bottomAnchor)
         ])
         self.contentView = contentView
@@ -137,7 +140,7 @@ open class CustomTabBar: UIView {
         insertSubview(bottomImageView, belowSubview: contentView)
         NSLayoutConstraint.activate([
             topAnchor.constraint(equalTo: bottomImageView.topAnchor),
-            bottomImageView.centerXAnchor.constraint(equalTo: centerXAnchor),
+            bottomImageView.centerXAnchor.constraint(equalTo: contentView.centerXAnchor),
             bottomImageView.bottomAnchor.constraint(equalTo: safeAreaLayoutGuide.bottomAnchor)
         ])
         self.bottomImageView = bottomImageView
@@ -151,7 +154,7 @@ open class CustomTabBar: UIView {
         addSubview(button)
         NSLayoutConstraint.activate([
             button.topAnchor.constraint(equalTo: topAnchor, constant: 10),
-            button.centerXAnchor.constraint(equalTo: centerXAnchor),
+            button.centerXAnchor.constraint(equalTo: contentView.centerXAnchor),
             button.widthAnchor.constraint(equalToConstant: 94),
             button.heightAnchor.constraint(equalToConstant: 94)
         ])
@@ -198,6 +201,12 @@ open class CustomTabBar: UIView {
             rightStackView.bottomAnchor.constraint(equalTo: contentView.bottomAnchor)
         ])
         self.rightStackView = rightStackView
+    }
+
+    open override func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? {
+        let hitView = super.hitTest(point, with: event)
+        // Return nil if the touch landed on the container itself rather than a subview
+        return hitView == self ? nil : hitView
     }
 
     open func updateItems() {

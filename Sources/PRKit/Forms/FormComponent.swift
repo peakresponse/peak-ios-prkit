@@ -15,7 +15,6 @@ import UIKit
 @IBDesignable
 open class FormComponent: UIView {
     @IBOutlet open weak var delegate: FormComponentDelegate?
-
     open var source: NSObject?
     open var target: NSObject?
 

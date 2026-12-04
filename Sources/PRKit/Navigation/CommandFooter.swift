@@ -7,23 +7,10 @@
 
 import UIKit
 
-@objc public protocol CommandFooterDelegate {
-    @objc optional func commandFooterDidUpdateLayout(_ commandFooter: CommandFooter, isOverlapping: Bool)
-}
-
 @IBDesignable
 open class CommandFooter: UIView {
     open weak var activityIndicatorView: UIActivityIndicatorView!
-    open var stackView = UIStackView()
-    open var layoutConstraints: [NSLayoutConstraint] = []
-
-    @IBOutlet open weak var delegate: CommandFooterDelegate?
-
-    open var isOverlapping: Bool {
-        return traitCollection.horizontalSizeClass == .compact ||
-               UIDevice.current.orientation == .portrait ||
-               UIDevice.current.orientation == .portraitUpsideDown
-    }
+    open weak var stackView: UIStackView!
 
     open var isLoading: Bool {
         get { activityIndicatorView.isAnimating }
@@ -49,12 +36,25 @@ open class CommandFooter: UIView {
     }
 
     open func commonInit() {
+        layoutMargins = UIEdgeInsets(top: 16, left: 16, bottom: 16, right: 16)
+
+        let stackView = UIStackView()
+        stackView.translatesAutoresizingMaskIntoConstraints = false
         stackView.alignment = .fill
         stackView.distribution = .fillEqually
-        stackView.translatesAutoresizingMaskIntoConstraints = false
-        stackView.spacing = 20
+        stackView.spacing = 16
         super.addSubview(stackView)
-        updateLayout()
+        let stackViewLeftConstraint = stackView.leftAnchor.constraint(equalTo: layoutMarginsGuide.leftAnchor)
+        stackViewLeftConstraint.priority = .defaultHigh
+        let stackViewRightConstraint = stackView.rightAnchor.constraint(equalTo: rightAnchor, constant: -16)
+        stackViewRightConstraint.priority = .defaultHigh
+        NSLayoutConstraint.activate([
+            layoutMarginsGuide.topAnchor.constraint(equalTo: stackView.topAnchor),
+            stackViewLeftConstraint,
+            stackViewRightConstraint,
+            stackView.bottomAnchor.constraint(equalTo: safeAreaLayoutGuide.bottomAnchor, constant: -layoutMargins.bottom)
+        ])
+        self.stackView = stackView
 
         let activityIndicatorView = UIActivityIndicatorView.withLargeStyle()
         activityIndicatorView.translatesAutoresizingMaskIntoConstraints = false
@@ -65,93 +65,43 @@ open class CommandFooter: UIView {
             activityIndicatorView.centerYAnchor.constraint(equalTo: stackView.centerYAnchor)
         ])
         self.activityIndicatorView = activityIndicatorView
-
-        if traitCollection.horizontalSizeClass == .regular {
-            UIDevice.current.beginGeneratingDeviceOrientationNotifications()
-            NotificationCenter.default.addObserver(self, selector: #selector(orientationChanged),
-                                                   name: UIDevice.orientationDidChangeNotification, object: nil)
-        }
     }
 
-    deinit {
-        if traitCollection.horizontalSizeClass == .regular {
-            UIDevice.current.endGeneratingDeviceOrientationNotifications()
-        }
+    override open func layoutSubviews() {
+        super.layoutSubviews()
+        updateLayout()
     }
 
     open func updateLayout() {
-        NSLayoutConstraint.deactivate(layoutConstraints)
-        layoutConstraints.removeAll()
-
-        layoutConstraints.append(topAnchor.constraint(equalTo: stackView.topAnchor, constant: -20))
-        layoutConstraints.append(stackView.rightAnchor.constraint(equalTo: rightAnchor, constant: -20))
-        layoutConstraints.append(stackView.bottomAnchor.constraint(equalTo: safeAreaLayoutGuide.bottomAnchor, constant: -20))
-        if traitCollection.horizontalSizeClass == .compact {
-            backgroundColor = .background
-            addShadow(withOffset: CGSize(width: 4, height: -4), radius: 20, color: .dropShadow, opacity: 0.2)
-
-            stackView.axis = .horizontal
-            layoutConstraints.append(stackView.leftAnchor.constraint(equalTo: leftAnchor, constant: 20))
-            for view in stackView.arrangedSubviews {
-                if let button = view as? Button {
-                    button.isLayoutVertical = false
-                    if stackView.arrangedSubviews.count > 1 {
-                        button.size = .small
-                    }
-                }
-                view.invalidateIntrinsicContentSize()
-            }
-            delegate?.commandFooterDidUpdateLayout?(self, isOverlapping: true)
+        if traitCollection.horizontalSizeClass == .regular, let screen, screen.bounds.size.width > screen.bounds.size.height {
+            backgroundColor = .clear
+            stackView.axis = .vertical
+            removeShadow()
         } else {
-            let orientation = UIApplication.interfaceOrientation()
-            if orientation == .landscapeLeft || orientation == .landscapeRight {
-                backgroundColor = .clear
-                removeShadow()
-                stackView.axis = .vertical
-                let width = floor((max(UIScreen.main.bounds.width, UIScreen.main.bounds.height) - 710) / 2 - 20)
-                layoutConstraints.append(stackView.widthAnchor.constraint(equalToConstant: width))
-                delegate?.commandFooterDidUpdateLayout?(self, isOverlapping: false)
-            } else {
-                backgroundColor = .background
-                addShadow(withOffset: CGSize(width: 4, height: -4), radius: 20, color: .dropShadow, opacity: 0.2)
-                stackView.axis = .horizontal
-                layoutConstraints.append(stackView.leftAnchor.constraint(greaterThanOrEqualTo: leftAnchor, constant: 20))
-                delegate?.commandFooterDidUpdateLayout?(self, isOverlapping: true)
-            }
-            for view in stackView.arrangedSubviews {
-                if let button = view as? Button {
-                    button.isLayoutVertical = false
-                    button.size = .medium
-                }
-                view.invalidateIntrinsicContentSize()
-            }
+            backgroundColor = .background
+            stackView.axis = .horizontal
+            addShadow(withOffset: CGSize(width: 4, height: -4), radius: 20, color: .dropShadow, opacity: 0.2)
         }
-        NSLayoutConstraint.activate(layoutConstraints)
+        let size: ButtonSize = traitCollection.userInterfaceIdiom == .phone ? .small : .medium
+        for view in stackView.arrangedSubviews {
+            if let button = view as? Button {
+                button.isLayoutVertical = false
+                button.size = size
+            }
+            view.invalidateIntrinsicContentSize()
+        }
+    }
+
+    open func layoutConstraints(for contentView: UIView, in view: UIView) -> [NSLayoutConstraint] {
+        var constraints: [NSLayoutConstraint] = []
+        if traitCollection.horizontalSizeClass == .compact || view.bounds.size.width < view.bounds.size.height {
+            constraints.append(stackView.leftAnchor.constraint(equalTo: contentView.leftAnchor))
+            constraints.append(stackView.rightAnchor.constraint(equalTo: contentView.rightAnchor))
+        }
+        return constraints
     }
 
     open override func addSubview(_ view: UIView) {
         stackView.addArrangedSubview(view)
-    }
-
-    @objc func orientationChanged() {
-        updateLayout()
-    }
-
-    open override func traitCollectionDidChange(_ previousTraitCollection: UITraitCollection?) {
-        super.traitCollectionDidChange(previousTraitCollection)
-        updateLayout()
-    }
-
-    open override func point(inside point: CGPoint, with event: UIEvent?) -> Bool {
-        if isOverlapping {
-            return super.point(inside: point, with: event)
-        }
-        for subview in subviews {
-            let pt = subview.convert(point, from: self)
-            if subview.point(inside: pt, with: event) {
-                return true
-            }
-        }
-        return false
     }
 }
