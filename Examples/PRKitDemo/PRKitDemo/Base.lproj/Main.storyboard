@@ -991,100 +991,6 @@
             </objects>
             <point key="canvasLocation" x="2319.7265625" y="2615.625"/>
         </scene>
-        <!--Headers-->
-        <scene sceneID="TN4-1M-cWi">
-            <objects>
-                <viewController id="XnX-u6-GFM" customClass="HeadersViewController" customModule="PRKitDemo" customModuleProvider="target" sceneMemberID="viewController">
-                    <layoutGuides>
-                        <viewControllerLayoutGuide type="top" id="30E-si-bCG"/>
-                        <viewControllerLayoutGuide type="bottom" id="SqT-E0-mjs"/>
-                    </layoutGuides>
-                    <view key="view" contentMode="scaleToFill" id="Iwy-8u-HRk">
-                        <rect key="frame" x="0.0" y="0.0" width="414" height="896"/>
-                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
-                        <subviews>
-                            <view contentMode="scaleToFill" placeholderIntrinsicWidth="663.5" placeholderIntrinsicHeight="122" translatesAutoresizingMaskIntoConstraints="NO" id="EFh-Xu-yMl" customClass="WelcomeHeader" customModule="PRKit">
-                                <rect key="frame" x="0.0" y="102" width="414" height="122"/>
-                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                                <userDefinedRuntimeAttributes>
-                                    <userDefinedRuntimeAttribute type="string" keyPath="labelText" value="Welcome Captain John Doe. Testing really long label."/>
-                                </userDefinedRuntimeAttributes>
-                            </view>
-                            <view contentMode="scaleToFill" placeholderIntrinsicWidth="414" placeholderIntrinsicHeight="128" translatesAutoresizingMaskIntoConstraints="NO" id="V9L-Nz-wav" customClass="CommandFooter" customModule="PRKit">
-                                <rect key="frame" x="0.0" y="768" width="414" height="128"/>
-                                <subviews>
-                                    <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="O9a-pY-KIg" customClass="Button" customModule="PRKit">
-                                        <rect key="frame" x="169" y="46" width="75" height="35"/>
-                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
-                                        <state key="normal" title="Secondary"/>
-                                        <userDefinedRuntimeAttributes>
-                                            <userDefinedRuntimeAttribute type="string" keyPath="Style" value="secondary"/>
-                                        </userDefinedRuntimeAttributes>
-                                    </button>
-                                    <button opaque="NO" contentMode="scaleToFill" fixedFrame="YES" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="iJC-4p-Gve" customClass="Button" customModule="PRKit">
-                                        <rect key="frame" x="169" y="46" width="75" height="35"/>
-                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
-                                        <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
-                                        <state key="normal" title="Primary"/>
-                                        <userDefinedRuntimeAttributes>
-                                            <userDefinedRuntimeAttribute type="string" keyPath="Style" value="primary"/>
-                                        </userDefinedRuntimeAttributes>
-                                        <connections>
-                                            <action selector="primaryPressed" destination="XnX-u6-GFM" eventType="touchUpInside" id="JNX-7E-zIw"/>
-                                        </connections>
-                                    </button>
-                                </subviews>
-                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                            </view>
-                            <view contentMode="scaleToFill" placeholderIntrinsicWidth="414" placeholderIntrinsicHeight="60" translatesAutoresizingMaskIntoConstraints="NO" id="iWC-k5-W39" customClass="CommandHeader" customModule="PRKit">
-                                <rect key="frame" x="0.0" y="244" width="414" height="60"/>
-                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                                <userDefinedRuntimeAttributes>
-                                    <userDefinedRuntimeAttribute type="boolean" keyPath="isUserHidden" value="NO"/>
-                                    <userDefinedRuntimeAttribute type="boolean" keyPath="isSearchHidden" value="NO"/>
-                                </userDefinedRuntimeAttributes>
-                            </view>
-                            <view contentMode="scaleToFill" placeholderIntrinsicWidth="414" placeholderIntrinsicHeight="56" translatesAutoresizingMaskIntoConstraints="NO" id="MG3-o5-OhM" customClass="CommandHeader" customModule="PRKit">
-                                <rect key="frame" x="0.0" y="324" width="414" height="56"/>
-                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                            </view>
-                            <view contentMode="scaleToFill" placeholderIntrinsicWidth="414" placeholderIntrinsicHeight="56" translatesAutoresizingMaskIntoConstraints="NO" id="XEx-fp-ynv" userLabel="Back Command Header" customClass="CommandHeader" customModule="PRKit">
-                                <rect key="frame" x="0.0" y="400" width="414" height="56"/>
-                                <color key="backgroundColor" systemColor="systemBackgroundColor"/>
-                            </view>
-                        </subviews>
-                        <color key="backgroundColor" name="Base100"/>
-                        <constraints>
-                            <constraint firstAttribute="trailing" secondItem="V9L-Nz-wav" secondAttribute="trailing" id="20t-ZA-QRf"/>
-                            <constraint firstItem="EFh-Xu-yMl" firstAttribute="trailing" secondItem="Iwy-8u-HRk" secondAttribute="trailing" id="4Ij-Jx-chH"/>
-                            <constraint firstItem="XEx-fp-ynv" firstAttribute="top" secondItem="MG3-o5-OhM" secondAttribute="bottom" constant="20" id="79o-6Y-OoO"/>
-                            <constraint firstItem="EFh-Xu-yMl" firstAttribute="leading" secondItem="Iwy-8u-HRk" secondAttribute="leading" id="8MF-p0-3Fn"/>
-                            <constraint firstItem="MG3-o5-OhM" firstAttribute="top" secondItem="iWC-k5-W39" secondAttribute="bottom" constant="20" id="9kN-40-vME"/>
-                            <constraint firstItem="MG3-o5-OhM" firstAttribute="trailing" secondItem="Iwy-8u-HRk" secondAttribute="trailing" id="HeA-yL-qCo"/>
-                            <constraint firstAttribute="trailing" secondItem="XEx-fp-ynv" secondAttribute="trailing" id="MRL-zL-owu"/>
-                            <constraint firstItem="MG3-o5-OhM" firstAttribute="leading" secondItem="Iwy-8u-HRk" secondAttribute="leading" id="SOa-sZ-4CT"/>
-                            <constraint firstItem="EFh-Xu-yMl" firstAttribute="top" secondItem="30E-si-bCG" secondAttribute="bottom" id="UA2-dh-IPe"/>
-                            <constraint firstItem="iWC-k5-W39" firstAttribute="top" secondItem="EFh-Xu-yMl" secondAttribute="bottom" constant="20" id="bSr-Wb-nZ9"/>
-                            <constraint firstItem="V9L-Nz-wav" firstAttribute="leading" secondItem="Iwy-8u-HRk" secondAttribute="leading" id="fPE-CW-tRK"/>
-                            <constraint firstAttribute="trailing" secondItem="iWC-k5-W39" secondAttribute="trailing" id="j3o-Oo-oPx"/>
-                            <constraint firstItem="iWC-k5-W39" firstAttribute="leading" secondItem="Iwy-8u-HRk" secondAttribute="leading" id="oFk-BI-IcN"/>
-                            <constraint firstItem="XEx-fp-ynv" firstAttribute="leading" secondItem="Iwy-8u-HRk" secondAttribute="leading" id="olm-Xf-gzR"/>
-                            <constraint firstAttribute="bottom" secondItem="V9L-Nz-wav" secondAttribute="bottom" id="w4Y-pa-zcJ"/>
-                        </constraints>
-                    </view>
-                    <navigationItem key="navigationItem" title="Headers" id="pgM-Pp-WZ2"/>
-                    <connections>
-                        <outlet property="backCommandHeader" destination="XEx-fp-ynv" id="SEo-Ur-QzS"/>
-                        <outlet property="commandFooter" destination="V9L-Nz-wav" id="DZv-cd-ZBc"/>
-                        <outlet property="commandHeader" destination="iWC-k5-W39" id="l3S-8c-ycR"/>
-                        <outlet property="itemCommandHeader" destination="MG3-o5-OhM" id="pBN-0m-7lB"/>
-                    </connections>
-                </viewController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="hRt-gX-fsN" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="2318.840579710145" y="3337.5"/>
-        </scene>
         <!--Tables View Controller-->
         <scene sceneID="uzj-Ba-dxv">
             <objects>
@@ -1119,22 +1025,6 @@
                 <placeholder placeholderIdentifier="IBFirstResponder" id="0dI-wn-YYa" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>
             <point key="canvasLocation" x="1625" y="5597"/>
-        </scene>
-        <!--Navigation Controller-->
-        <scene sceneID="SYF-Ju-xpA">
-            <objects>
-                <navigationController storyboardIdentifier="Headers" id="vj7-Yp-XGI" sceneMemberID="viewController">
-                    <navigationBar key="navigationBar" contentMode="scaleToFill" id="zlP-AE-kew">
-                        <rect key="frame" x="0.0" y="48" width="414" height="54"/>
-                        <autoresizingMask key="autoresizingMask"/>
-                    </navigationBar>
-                    <connections>
-                        <segue destination="XnX-u6-GFM" kind="relationship" relationship="rootViewController" id="4GR-PH-bHD"/>
-                    </connections>
-                </navigationController>
-                <placeholder placeholderIdentifier="IBFirstResponder" id="LDm-E6-WlQ" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
-            </objects>
-            <point key="canvasLocation" x="1625" y="3338"/>
         </scene>
         <!--Navigation Controller-->
         <scene sceneID="6n2-re-e3n">
