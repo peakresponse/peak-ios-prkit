@@ -45,17 +45,11 @@ class HeadersViewController: BaseViewController {
         ])
         self.commandFooter = commandFooter
 
-        var button = PRKit.Button()
+        let button = PRKit.Button()
         button.translatesAutoresizingMaskIntoConstraints = false
         button.style = .primary
         button.setTitle("Primary", for: .normal)
         button.addTarget(self, action: #selector(primaryPressed), for: .touchUpInside)
-        commandFooter.addSubview(button)
-
-        button = PRKit.Button()
-        button.translatesAutoresizingMaskIntoConstraints = false
-        button.style = .secondary
-        button.setTitle("Secondary", for: .normal)
         commandFooter.addSubview(button)
 
         let commandHeader = CommandHeader()
