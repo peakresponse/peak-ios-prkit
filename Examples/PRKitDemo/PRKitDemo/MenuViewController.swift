@@ -18,7 +18,7 @@ private let screens: [Screen] = [
     Screen(title: "Buttons", vcType: nil),
     Screen(title: "Chips", vcType: nil),
     Screen(title: "Custom", vcType: nil),
-    Screen(title: "Headers", vcType: nil),
+    Screen(title: "Headers", vcType: HeadersViewController.self),
     Screen(title: "Inputs", vcType: nil),
     Screen(title: "Keyboards", vcType: KeyboardsViewController.self),
     Screen(title: "Tabs", vcType: TabsViewController.self),

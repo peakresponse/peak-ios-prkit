@@ -83,12 +83,22 @@ open class CommandFooter: UIView {
             addShadow(withOffset: CGSize(width: 4, height: -4), radius: 20, color: .dropShadow, opacity: 0.2)
         }
         let size: ButtonSize = traitCollection.userInterfaceIdiom == .phone ? .small : .medium
+        var lastButton: PRKit.Button?
+        var buttonCount = 0
         for view in stackView.arrangedSubviews {
             if let button = view as? Button {
                 button.isLayoutVertical = false
                 button.size = size
+                lastButton = button
+                buttonCount += 1
             }
             view.invalidateIntrinsicContentSize()
+        }
+        if traitCollection.userInterfaceIdiom == .phone &&
+            traitCollection.horizontalSizeClass == .compact &&
+            buttonCount == 1, let lastButton {
+            lastButton.size = .medium
+            lastButton.invalidateIntrinsicContentSize()
         }
     }
 
