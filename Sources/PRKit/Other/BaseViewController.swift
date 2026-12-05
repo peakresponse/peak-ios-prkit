@@ -101,7 +101,7 @@ open class BaseViewController: UIViewController {
         super.viewWillAppear(animated)
         let defaultCenter = NotificationCenter.default
         defaultCenter.addObserver(self,
-                                  selector: #selector(keyboardWillShow(_:)),
+                                  selector: #selector(keyboardWillShowInternal(_:)),
                                   name: UIResponder.keyboardWillShowNotification,
                                   object: nil)
         defaultCenter.addObserver(self,
@@ -116,6 +116,11 @@ open class BaseViewController: UIViewController {
                                   selector: #selector(keyboardDidHide(_:)),
                                   name: UIResponder.keyboardDidHideNotification,
                                   object: nil)
+    }
+
+    @objc open func keyboardWillShowInternal(_ notification: Notification) {
+        guard let frame = notification.userInfo?["UIKeyboardFrameEndUserInfoKey"] as? CGRect, frame.height > 0 else { return }
+        keyboardWillShow(notification)
     }
 
     @objc open func keyboardWillShow(_ notification: Notification) {
