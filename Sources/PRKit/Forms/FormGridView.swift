@@ -56,11 +56,87 @@ public extension UIView {
     }
 }
 
-open class FormGridView: UIView {
-    open var arrangedSubviews: [UIView] = []
-    open var gridConstraints: [NSLayoutConstraint] = []
-    open var rows: [UIStackView] = []
+open class FormGridRowView: UIView {
+    open weak var stackView: UIStackView!
+    open var observations: [NSKeyValueObservation] = []
 
+    public init() {
+        super.init(frame: .zero)
+
+        let stackView = UIStackView()
+        stackView.translatesAutoresizingMaskIntoConstraints = false
+        stackView.axis = .horizontal
+        stackView.alignment = .top
+        stackView.distribution = .fillEqually
+        stackView.spacing = 16
+        addSubview(stackView)
+        NSLayoutConstraint.activate([
+            stackView.topAnchor.constraint(equalTo: topAnchor),
+            stackView.leftAnchor.constraint(equalTo: leftAnchor),
+            stackView.rightAnchor.constraint(equalTo: rightAnchor),
+            bottomAnchor.constraint(equalTo: stackView.bottomAnchor)
+        ])
+        self.stackView = stackView
+    }
+
+    required public init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+
+    open func addArrangedSubview(_ view: UIView) {
+        let wrapperView = UIView()
+        view.translatesAutoresizingMaskIntoConstraints = false
+        wrapperView.addSubview(view)
+        NSLayoutConstraint.activate([
+            view.topAnchor.constraint(equalTo: wrapperView.topAnchor),
+            view.leftAnchor.constraint(equalTo: wrapperView.leftAnchor),
+            view.rightAnchor.constraint(equalTo: wrapperView.rightAnchor),
+            wrapperView.bottomAnchor.constraint(equalTo: view.bottomAnchor)
+        ])
+        observations.append(view.observe(\.isHidden, options: [.new]) { [weak self] _, _ in
+            self?.updateVisibility()
+        })
+        stackView.addArrangedSubview(wrapperView)
+        updateVisibility()
+    }
+
+    open func updateVisibility() {
+        var isHidden = true
+        for wrapperView in stackView.arrangedSubviews {
+            if let view = wrapperView.subviews.first {
+                isHidden = isHidden && view.isHidden
+            }
+        }
+        self.isHidden = isHidden
+    }
+}
+
+open class FormGridView: UIView {
+    open weak var stackView: UIStackView!
+    open var arrangedSubviews: [UIView] = []
+    open var rows: [FormGridRowView] = []
+
+    public init() {
+        super.init(frame: .zero)
+
+        let stackView = UIStackView()
+        stackView.translatesAutoresizingMaskIntoConstraints = false
+        stackView.axis = .vertical
+        stackView.spacing = 16
+        addSubview(stackView)
+        NSLayoutConstraint.activate([
+            stackView.topAnchor.constraint(equalTo: topAnchor),
+            stackView.leftAnchor.constraint(equalTo: leftAnchor),
+            stackView.rightAnchor.constraint(equalTo: rightAnchor),
+            bottomAnchor.constraint(equalTo: stackView.bottomAnchor)
+        ])
+        self.stackView = stackView
+    }
+
+    required public init?(coder: NSCoder) {
+        fatalError("init(coder:) has not been implemented")
+    }
+    
     open func addArrangedSubview(_ view: UIView) {
         view.translatesAutoresizingMaskIntoConstraints = false
         arrangedSubviews.append(view)
@@ -77,16 +153,10 @@ open class FormGridView: UIView {
             row.removeFromSuperview()
         }
         rows.removeAll()
-        NSLayoutConstraint.deactivate(gridConstraints)
-        gridConstraints.removeAll()
-        var prev: UIView?
-        var row: UIStackView!
+        var row: FormGridRowView!
         var rowCount = 2
         for view in arrangedSubviews {
             view.removeFromSuperview()
-            if view.isHidden {
-                continue
-            }
             if traitCollection.horizontalSizeClass == .regular {
                 if view.formGridBreak && rowCount > 0 {
                     while rowCount < 2 {
@@ -106,20 +176,9 @@ open class FormGridView: UIView {
                         rowCount += 1
                     }
                     rowCount = 0
-                    row = UIStackView()
-                    row.translatesAutoresizingMaskIntoConstraints = false
-                    row.axis = .horizontal
-                    row.alignment = .top
-                    row.distribution = .fillEqually
-                    row.spacing = 16
-                    addSubview(row)
+                    row = FormGridRowView()
+                    stackView.addArrangedSubview(row)
                     rows.append(row)
-                    gridConstraints.append(contentsOf: [
-                        row.topAnchor.constraint(equalTo: prev == nil ? topAnchor : prev!.bottomAnchor, constant: prev == nil ? 0 : 16),
-                        row.leftAnchor.constraint(equalTo: leftAnchor),
-                        row.rightAnchor.constraint(equalTo: rightAnchor)
-                    ])
-                    prev = row
                 }
                 while offset > 0 {
                     row.addArrangedSubview(UIView())
@@ -129,22 +188,12 @@ open class FormGridView: UIView {
                 row?.addArrangedSubview(view)
                 rowCount += span
             } else {
-                addSubview(view)
-                gridConstraints.append(contentsOf: [
-                    view.topAnchor.constraint(equalTo: prev == nil ? topAnchor : prev!.bottomAnchor, constant: prev == nil ? 0 : 16),
-                    view.leftAnchor.constraint(equalTo: leftAnchor),
-                    view.rightAnchor.constraint(equalTo: rightAnchor)
-                ])
-                prev = view
+                stackView.addArrangedSubview(view)
             }
         }
         while rowCount < 2 {
             row?.addArrangedSubview(UIView())
             rowCount += 1
         }
-        if let prev {
-            gridConstraints.append(bottomAnchor.constraint(equalTo: prev.bottomAnchor))
-        }
-        NSLayoutConstraint.activate(gridConstraints)
     }
 }
