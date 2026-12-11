@@ -1,5 +1,5 @@
 {
-  "originHash" : "0a9aabee0da6c1d45104e475689b6c42545d5f69d86450d8aac96e669baede60",
+  "originHash" : "a495a4556c06a5afc3992bc2ceba4c2d0a5c7089d7400bc67efee3e603039bd2",
   "pins" : [
     {
       "identity" : "alignedcollectionviewflowlayout",
@@ -49,10 +49,10 @@
     {
       "identity" : "swiftsignatureview",
       "kind" : "remoteSourceControl",
-      "location" : "https://github.com/alankarmisra/SwiftSignatureView",
+      "location" : "https://github.com/peakresponse/SwiftSignatureView",
       "state" : {
-        "revision" : "04ce145272c47d9b87657af3cc3d12bd26de6745",
-        "version" : "3.2.1"
+        "branch" : "peak-main",
+        "revision" : "d36afa97de3d65e27eb1b55939517484986f0897"
       }
     }
   ],

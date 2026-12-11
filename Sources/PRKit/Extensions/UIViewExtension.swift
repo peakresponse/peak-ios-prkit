@@ -8,6 +8,16 @@
 import UIKit
 
 public extension UIView {
+    var screen: UIScreen? {
+        if let screen = window?.windowScene?.screen {
+            return screen
+        }
+        return UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .first { $0.activationState == .foregroundActive }?
+            .screen
+    }
+
     var firstResponder: UIView? {
         guard !isFirstResponder else { return self }
         for subview in subviews {
@@ -16,6 +26,25 @@ public extension UIView {
             }
         }
         return nil
+    }
+
+    func firstView(of type: UIView.Type) -> UIView? {
+        if isKind(of: type) {
+            return self
+        }
+        for subview in subviews {
+            if let view = subview.firstView(of: type) {
+                return view
+            }
+        }
+        return nil
+    }
+
+    func firstParentView(of type: UIView.Type) -> UIView? {
+        if isKind(of: type) {
+            return self
+        }
+        return superview?.firstParentView(of: type)
     }
 
     func addOutline(size: CGFloat, color: UIColor, opacity: Float) {

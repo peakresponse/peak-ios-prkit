@@ -6,7 +6,6 @@
 //
 
 import UIKit
-import AlignedCollectionViewFlowLayout
 
 open class SelectCheckboxCell: UICollectionViewCell {
     open weak var checkbox: Checkbox!
@@ -102,7 +101,7 @@ open class SelectKeyboard: FormInputView, CheckboxDelegate,
     open func commonInit() {
         autoresizingMask = [.flexibleWidth, .flexibleHeight]
 
-        let layout = AlignedCollectionViewFlowLayout(horizontalAlignment: .justified, verticalAlignment: .top)
+        let layout = UICollectionViewFlowLayout()
         layout.estimatedItemSize = UICollectionViewFlowLayout.automaticSize
         layout.minimumLineSpacing = 20
         layout.minimumInteritemSpacing = 20
@@ -123,25 +122,24 @@ open class SelectKeyboard: FormInputView, CheckboxDelegate,
         ])
         self.collectionView = collectionView
 
-        if traitCollection.horizontalSizeClass == .regular {
-            UIDevice.current.beginGeneratingDeviceOrientationNotifications()
-            NotificationCenter.default.addObserver(self, selector: #selector(orientationChanged),
-                                                   name: UIDevice.orientationDidChangeNotification, object: nil)
-        }
+        UIDevice.current.beginGeneratingDeviceOrientationNotifications()
+        NotificationCenter.default.addObserver(self, selector: #selector(orientationChanged),
+                                               name: UIDevice.orientationDidChangeNotification, object: nil)
     }
 
     deinit {
-        if traitCollection.horizontalSizeClass == .regular {
-            UIDevice.current.endGeneratingDeviceOrientationNotifications()
-        }
+        UIDevice.current.endGeneratingDeviceOrientationNotifications()
     }
 
     func updateLayout() {
-        guard traitCollection.horizontalSizeClass == .regular else { return }
         if let layout = collectionView.collectionViewLayout as? UICollectionViewFlowLayout {
-            let cols = floor((collectionView.frame.width - 20) / 355)
-            let edgeInset = floor((collectionView.frame.width - cols * 355 + 20) / 2)
-            layout.sectionInset = UIEdgeInsets(top: 20, left: edgeInset, bottom: 20, right: edgeInset)
+            if traitCollection.horizontalSizeClass == .regular {
+                let cols = floor((collectionView.frame.width - 20) / 355)
+                let edgeInset = floor((collectionView.frame.width - cols * 355 + 20) / 2)
+                layout.sectionInset = UIEdgeInsets(top: 20, left: edgeInset, bottom: 20, right: edgeInset)
+            } else {
+                layout.sectionInset = UIEdgeInsets(top: 20, left: 20, bottom: 20, right: 20)
+            }
         }
     }
 
